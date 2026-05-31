@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide Stagiaire - Expositions Virtuelles M3C</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- SEARCH BAR & TAGS -->
+<div class="sb_qtags">
+  <!-- SEARCH -->
+  <div class="sb">
+    <span class="sb-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+    <input class="sb-input" id="sb-in" type="text" placeholder="Cherche une info... ex: pannelum, bannière, omeka">
+    <button class="sb-clear" id="sb-cl" onclick="clrSearch()">×</button>
+  </div>
+
+  <!-- SEARCH RESULTS DISPLAY -->
+  <div class="sr" id="sr"></div>
+
+  <!-- QUICK TAGS -->
+  <div class="qtags" id="qtags">
+    <span class="qt" onclick="goTo('s1')">#réception</span>
+    <span class="qt" onclick="goTo('s2')">#pdf-jpeg</span>
+    <span class="qt" onclick="goTo('s3')">#wireframe</span>
+    <span class="qt" onclick="goTo('s4')">#contenu</span>
+    <span class="qt" onclick="goTo('s5')">#bannière</span>
+    <span class="qt" onclick="goTo('s6')">#vscode</span>
+    <span class="qt" onclick="goTo('s7')">#partitionnement</span>
+    <span class="qt" onclick="goTo('s8')">#omeka</span>
+    <span class="qt" onclick="goTo('s9')">#qualité</span>
+    <span class="qt" onclick="goTo('s10')">#référencement</span>
+    <span class="qt" onclick="goTo('s11')">#traduction</span>
+    <span class="qt" onclick="goTo('s12')">#publication</span>
+    <span class="qt" onclick="goTo('s13')">#validation</span>
+    <span class="qt" onclick="goTo('rapport-ppt')">#rapport-et-ppt</span>
+  </div>
+
+</div>
+
+
+<!-- SIDE NAV -->
+<nav class="snav" id="snav">
+  <div class="sd on" data-t="hero"><span class="sd-lbl">Accueil</span><div class="sd-dot"></div></div>
+  <div class="sd" data-t="s1"><span class="sd-lbl">01 · Réception</span><div class="sd-dot"></div></div>
+  <div class="sd" data-t="s2"><span class="sd-lbl">02 · PDF <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> JPEG</span><div class="sd-dot"></div></div>
+  <div class="sd" data-t="s3"><span class="sd-lbl">03 · Wireframe</span><div class="sd-dot"></div></div>
+  <div class="sd" data-t="s4"><span class="sd-lbl">04 · Contenu</span><div class="sd-dot"></div></div>
+  <div class="sd" data-t="s5"><span class="sd-lbl">05 · Bannière</span><div class="sd-dot"></div></div>
+  <div class="sd" data-t="s6"><span class="sd-lbl">06 · Intégration locale</span><div class="sd-dot"></div></div>
+  <div class="sd" data-t="s7"><span class="sd-lbl">07 · Partitionnement</span><div class="sd-dot"></div></div>
+  <div class="sd" data-t="s8"><span class="sd-lbl">08 · CMS Omeka</span><div class="sd-dot"></div></div>
+  <div class="sd" data-t="s9"><span class="sd-lbl">09 · Contrôle qualité</span><div class="sd-dot"></div></div>
+  <div class="sd" data-t="s10"><span class="sd-lbl">10 · Référencement</span><div class="sd-dot"></div></div>
+  <div class="sd" data-t="s11"><span class="sd-lbl">11 · Pages traduction</span><div class="sd-dot"></div></div>
+  <div class="sd" data-t="s12"><span class="sd-lbl">12 · Mise en ligne</span><div class="sd-dot"></div></div>
+  <div class="sd" data-t="s13"><span class="sd-lbl">13 · Validation tuteur</span><div class="sd-dot"></div></div>
+  <div class="sd" data-t="rapport-ppt"><span class="sd-lbl">Rapport &amp; PPT</span><div class="sd-dot"></div></div>
+</nav>
+
+<!-- COUNTER -->
+<div class="pc" id="pc">
+  <span>Progression</span>
+  <div class="pc-bar"><div class="pc-fill" id="pcf" style="width:0%"></div></div>
+  <span class="pc-txt" id="pct">0 / 0</span>
+</div>
+
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" id="hero">
+  <div class="hc">
+    <div class="h-badge">M3C · Università di Corsica · Guide Stagiaire</div>
+    <h1 class="h-title">Bienvenue au <em>M3C</em>,<br>futur·e créateur·rice<br>d'expositions virtuelles</h1>
+    <p class="h-intro">
+      Dans ce guide, je vais t'apprendre <strong>de A à Z</strong> comment créer une exposition virtuelle sur la plateforme M3C - de la réception des fichiers sources jusqu'à la validation finale par le tuteur, en 13 étapes. J'ai vécu les galères que tu t'apprêtes à vivre, et je les partage ici pour que tu n'aies pas à les traverser seul·e.
+      <br><br>
+      <strong>Ce ne sont pas des règles gravées dans le marbre.</strong> Trace ton propre chemin, expérimente, et laisse ta trace pour le prochain stagiaire.
+    </p>
+    <div class="h-sig">
+      <div class="h-av">Z</div>
+      <div>
+        <div class="h-name">Zéïnab Aly Camara</div>
+        <div class="h-role">Stagiaire M3C · Università di Corsica · 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="h-scroll">
+    <span>Commencer</span>
+    <div class="s-arrow"><div class="s-dot"></div></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ ÉTAPE 1 ═══════════════ -->
+<section class="sec" id="s1" data-kw="réception fichiers sources pdf tuteur panneaux organisation préparation">
+  <div class="sec-num">01</div>
+  <div class="si">
+    <div class="stag rv">Étape 01 · Avant tout</div>
+    <h2 class="stitle rv rv1">Réception et <em>préparation</em><br>des fichiers sources</h2>
+    <p class="sdesc rv rv2">Le tuteur te fournira les PDFs de l'exposition. Ils peuvent arriver sous deux formes : soit un fichier unique regroupant tous les panneaux (à séparer), soit des fichiers déjà individualisés par panneau. Avant de te lancer, prends le temps d'organiser tout ça.</p>
+
+    <div class="g2 rv rv2">
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-file-pdf"></i></div><div class="gc-ti">Fichier unique</div><div class="gc-de">Un seul PDF avec tous les panneaux dedans. Tu devras le séparer avant de commencer. ilovepdf.com peut faire ça facilement.</div></div>
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-folder-open"></i></div><div class="gc-ti">Fichiers individualisés</div><div class="gc-de">Un fichier par panneau, directement exploitables. Vérifie juste que tu les as tous et que l'ordre est cohérent.</div></div>
+    </div>
+
+    <div class="tip rv rv3"><span class="tip-ic"><i class="fa-solid fa-lightbulb"></i></span><div class="tip-tx"><strong>Mon astuce :</strong> dès réception, crée un dossier <code>exposition_nom/</code> avec des sous-dossiers <code>sources/</code>, <code>jpeg/</code>, <code>banniere/</code>. Ça structure tout dès le départ et tu ne perds jamais rien.</div></div>
+
+    <div class="warn rv rv3">
+      <span class="tip-ic"><i class="fa-solid fa-triangle-exclamation"></i></span>
+      <div class="warn-tx"><strong>À faire aussi :</strong> évalue la structure des fichiers avant toute manipulation. Combien de panneaux ? Quel poids ? Ça conditionne la méthode de conversion que tu utiliseras à l'étape suivante.</div>
+    </div>
+
+    <div class="slist rv rv4">
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Récupérer le(s) PDF(s) auprès du tuteur</div><div class="si-sb">Demande aussi s'il y a des images complémentaires déjà disponibles</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Identifier si les fichiers sont groupés ou déjà individualisés</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Séparer le PDF si nécessaire (ilovepdf.com <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> Diviser PDF)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Créer une arborescence de dossiers propre</div><div class="si-sb">sources/ · jpeg/ · banniere/ · html/</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Évaluer le poids des fichiers pour choisir la méthode de conversion</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ ÉTAPE 2 ═══════════════ -->
+<section class="sec dk" id="s2" data-kw="pdf jpeg conversion script python ilovepdf panneau lourd">
+  <div class="sec-num">02</div>
+  <div class="si">
+    <div class="stag rv">Étape 02 · Les fichiers</div>
+    <h2 class="stitle rv rv1">Convertir les PDFs<br>en <em>images JPEG</em></h2>
+    <p class="sdesc rv rv2">Les PDFs doivent être convertis en JPEG pour être intégrés dans Pannellum. Selon le poids des fichiers, deux méthodes : ilovepdf pour les légers, le script Python pour les gros fichiers jusqu'à 200 Mo.</p>
+
+    <div class="warn rv rv2">
+      <span class="tip-ic"><i class="fa-solid fa-triangle-exclamation"></i></span>
+      <div class="warn-tx"><strong>Le piège classique :</strong> ne perds pas de temps à essayer de convertir manuellement un PDF de 800 Mo. Va directement au script ou à ilovepdf. Je t'explique chacune des options.</div>
+    </div>
+
+    <div class="g2 rv rv3">
+      <div class="gc"><div class="gc-ic"><i class="fa-brands fa-python"></i></div><div class="gc-ti">Option A - Script Python</div><div class="gc-de">Rapide, automatique, gère n'importe quel poids. Nécessite Python installé. Ci-dessous le lien github pour télécharger le script et les instructions d'installation et d'utilisation.</div></div>
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-globe"></i></div><div class="gc-ti">Option B - ilovepdf.com</div><div class="gc-de">Sans installation, gratuit, parfait pour des fichiers moins lourds. <strong>ilovepdf.com <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> PDF en JPG.</strong></div></div>
+    </div>
+
+    <div class="cb rv rv3">
+      <div class="cb-h"><div class="cb-dots"><div class="cb-dot"></div><div class="cb-dot"></div><div class="cb-dot"></div></div><span class="cb-fn">m3c-pdf-converter.py</span>
+      </div>
+      <div class="cb-b">
+      
+        <!-- LIEN GITHUB -->
+
+        <span class="cm"><span class="instruction_label">Lien Github pour le script de conversion:</span> <a class="cm" href="https://github.com/ZeinabAly/m3c-pdf-converter" target="_blank">https://github.com/ZeinabAly/m3c-pdf-converter</a></span>
+        
+        <div class="guides">
+          <!-- INSTALLATION -->
+          <div class="guide installation">
+            <h3 class="titre">Installation</h3>
+            <p class="cm"><span class="instruction_label"># Tape cette commande dans le terminal:</span> pip install pdf2image Pillow</p>
+            <p class="cm"><span class="instruction_label"># Télécharge et installe Poppler sur ton ordinateur :</span> https://github.com/oschwartz10612/poppler-windows</p>
+            <p class="cm"># Note l'emplacement de poppler (ex: C:\poppler-xx\bin) pour l'ajouter dans les variables d'environnement</p></span>
+          </div>
+  
+          <!-- UTILISATION -->
+          <div class="guide utilisation">
+            <h3 class="titre">Utilisation</h3>
+            <p class="cm"><span class="instruction_label"># Execute le script :</span> python m3c-pdf-converter.py</p>
+            <p class="cm"><span class="instruction_label"># Suis les instructions :</span> L'interface n'est pas très conviviale, mais elle fait le travail. Suis les étapes pour convertir tes PDF en images.</p>
+
+          </div>
+        </div>
+      </div>
+    
+      </div>
+
+      
+      <div class="sub-stag rv">Comprendre les outils avant d'installer</div>
+
+        <div class="g2 rv rv1">
+          <div class="gc">
+            <div class="gc-ic"><i class="fa-solid fa-puzzle-piece"></i></div>
+            <p class="gc-ti">Poppler - le moteur de rendu PDF</p>
+            <p class="gc-de">
+              Un PDF n'est pas une image - c'est un format vectoriel qui décrit comment afficher du texte et des formes. Pour le <strong>convertir</strong> en pixels (JPEG), il faut un moteur qui sache l'interpréter. C'est exactement le rôle de <strong>Poppler</strong> : c'est un outil système (pas Python), qui fait le vrai travail de rendu page par page. Sans lui, rien ne peut se lancer, il est la fondation de toute la chaîne.
+            </p>
+          </div>
+          <div class="gc">
+            <div class="gc-ic"><i class="fa-brands fa-python"></i></div>
+            <div class="gc-ti">pdf2image - le pont Python vers Poppler</div>
+            <div class="gc-de">
+              <strong>pdf2image</strong> est une bibliothèque Python qui sert d'intermédiaire : elle appelle Poppler en arrière-plan et te renvoie les pages converties sous forme d'objets image Python (Pillow). Sans pdf2image tu pourrais appeler Poppler en ligne de commande, mais tu perdrais toute la flexibilité : choix du DPI, traitement par lots, barre de progression, gestion des threads. C'est le chef d'orchestre Python qui pilote Poppler.
+            </div>
+          </div>
+        </div>
+
+        <div class="tip rv rv2">
+          <span class="tip-ic"><i class="fa-solid fa-diagram-project"></i></span>
+          <div class="tip-tx">
+            <strong>La chaîne complète :</strong> ton script Python appelle <code>pdf2image</code> → qui appelle <code>Poppler</code> en système → qui lit le PDF et produit des pixels → que <code>Pillow</code> sauvegarde en JPEG. C'est pourquoi les trois doivent être installés : chacun a un rôle distinct dans la chaîne. Si Poppler manque, pdf2image plante immédiatement même si Python est parfaitement installé.
+          </div>
+        </div>
+
+
+
+
+    <div class="tip rv rv4"><span class="tip-ic"><i class="fa-solid fa-lightbulb"></i></span><div class="tip-tx"><strong>Mon astuce :</strong> nomme tes fichiers proprement dès le départ - <code>Ex: panneau_01.jpg</code>, <code>panneau_02.jpg</code>... Ça simplifie tout le reste, surtout pour le pannelum.</div></div>
+
+    <div class="slist rv rv4">
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Lancer le script Python ou utiliser ilovepdf</div><div class="si-sb">Vérifier que toutes les pages sont bien exportées</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Nommer les fichiers proprement (panneau_01.jpg...)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Déposer les JPEG dans le dossier jpeg/ de ton projet</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ ÉTAPE 3 ═══════════════ -->
+<section class="sec" id="s3" data-kw="wireframe maquette structure html css données fictives architecture visuelle conception">
+  <div class="sec-num">03</div>
+  <div class="si">
+    <div class="stag rv">Étape 03 · La structure</div>
+    <h2 class="stitle rv rv1">Concevoir la <em>structure HTML</em><br>& le wireframe</h2>
+    <p class="sdesc rv rv2">Avant d'intégrer les vraies données, construis d'abord la structure de la page avec des données fictives. C'est ce qu'on appelle un wireframe. Ça permet de valider l'architecture visuelle sans se bloquer sur le contenu.</p>
+
+    <div class="g2 rv rv2">
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-pen-ruler"></i></div><div class="gc-ti">Pourquoi un wireframe ?</div><div class="gc-de">Tu valides la disposition des blocs (la navigation, les sections), indépendamment du contenu réel. C'est bien plus efficace que de tout faire en même temps.</div></div>
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-robot"></i></div><div class="gc-ti">Avec une IA</div><div class="gc-de">Demande à une IA (j'utilisais Claude) de générer 2 ou 3 versions différentes de la structure. Prends la bannière de l'une, la section équipe d'une autre ... et mixe selon tes goûts.</div></div>
+    </div>
+
+
+    <div class="tip rv rv3">
+      <span class="tip-ic"><i class="fa-brands fa-github"></i></span>
+      <div class="tip-tx">
+        <strong>Structure HTML de référence :</strong> j'ai publié sur GitHub la structure 
+        complète des pages que j'ai développées pour les trois expositions. Tu peux t'en 
+        servir comme base de départ plutôt que de repartir de zéro.<br><br>
+        <a class="lc" href="https://github.com/ZeinabAly/m3c-expositions-html" target="_blank">
+          <i class="fa-brands fa-github"></i> github.com/ZeinabAly/m3c-expositions-html
+        </a>
+      </div>
+    </div>
+
+
+    <div class="tip rv rv3"><span class="tip-ic"><i class="fa-solid fa-lightbulb"></i></span><div class="tip-tx"><strong>Ce que je faisais :</strong> je décrivais l'exposition à Claude (<em>"Fais-moi une page avec une bannière, une intro, des sections de contenu, un pannelum et une section équipe"</em>) et je lui demandais 2-3 versions. Je piochais dans chacune pour créer la mienne.</div></div>
+
+    <div class="warn rv rv3"><span class="tip-ic"><i class="fa-solid fa-triangle-exclamation"></i></span><div class="warn-tx"><strong>Important :</strong> à ce stade, utilise des textes fictifs style "Lorem ipsum" et des images placeholder. Le vrai contenu viendra à l'étape 4. Ça t'évite de mélanger les deux et de perdre du temps.</div></div>
+
+    <div class="slist rv rv4">
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Lister les sections souhaitées pour la page</div><div class="si-sb">Bannière · Intro · Sections contenu · Pannelum · Sommaire · Équipe</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Générer 2-3 versions HTML avec Claude</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Choisir et assembler la structure finale</div><div class="si-sb">Tu peux mixer les éléments de plusieurs versions</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Valider l'architecture visuelle avec des données fictives</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ ÉTAPE 4 ═══════════════ -->
+<section class="sec dk" id="s4" data-kw="métadonnées contenu textes résumés panneaux claude extraction titre mots-clés traduction fichier référence">
+  <div class="sec-num">04</div>
+  <div class="si">
+    <div class="stag rv">Étape 04 · Le contenu</div>
+    <h2 class="stitle rv rv1">Extraire et préparer<br>le <em>contenu</em></h2>
+    <p class="sdesc rv rv2">En fonction des sections retenues pour ta page, extrais les textes depuis les PDFs sources. Chaque panneau doit avoir son résumé. Tout doit être regroupé dans un fichier de référence, ça te sauvera la vie à l'étape traduction.</p>
+
+    <div class="g2 rv rv2">
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-file-pen"></i></div><div class="gc-ti">Ce qu'il faut préparer</div><div class="gc-de">Textes de chaque section · Résumé de 3-5 lignes par panneau · Mots-clés · Équipe scientifique · Traductions dans les 4 langues (car ta page principale est en français)</div></div>
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-robot"></i></div><div class="gc-ti">Avec Claude</div><div class="gc-de">Upload les JPEG dans Claude et demande l'extraction automatique des métadonnées : titre, texte, mots-clés, espèces citées. Gain de temps énorme.</div></div>
+    </div>
+
+    <div class="tip rv rv3"><span class="tip-ic"><i class="fa-solid fa-lightbulb"></i></span><div class="tip-tx"><strong>Comment je faisais :</strong> j'uploadais tous les JPEG dans Claude et je lui disais <em>"Extrais-moi les métadonnées de chaque panneau : numéro, titre, texte, mots-clés"</em>. Ensuite je lui demandais de rédiger les résumés et les traductions. Résultat en quelques secondes.</div></div>
+
+    <div class="tip rv rv4"><span class="tip-ic"><i class="fa-solid fa-lightbulb"></i></span><div class="tip-tx"><strong>Le fichier de référence :</strong> regroupe <strong>tous</strong> les textes (français + 4 traductions) dans un seul fichier Word. C'est ce fichier que tu utiliseras à l'étape 12 pour coller les traductions sans avoir à tout retrouver.</div></div>
+
+    <div class="warn rv rv4"><span class="tip-ic"><i class="fa-solid fa-triangle-exclamation"></i></span><div class="warn-tx"><strong>Le corse :</strong> c'est la langue la plus délicate. Relis toujours la version corse avec quelqu'un qui maîtrise la langue, ou compare avec les autres expositions déjà publiées.</div></div>
+
+    <div class="slist rv rv4">
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Uploader les JPEG dans Claude</div><div class="si-sb">claude.ai <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> nouvelle conversation <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> joindre les images</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Extraire métadonnées et rédiger les résumés par panneau</div><div class="si-sb">Titre · texte · mots-clés · 3-5 lignes de résumé</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Générer les 4 traductions (Corse · Italiano · English · Español)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Relire et corriger (surtout les noms corses)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Sauvegarder tout dans un fichier Word de référence</div><div class="si-sb">FR + CO + IT + EN + ES, tout dans un seul fichier</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Faire valider le contenu par le tuteur</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ ÉTAPE 5 ═══════════════ -->
+<section class="sec" id="s5" data-kw="bannière graphique powerpoint images infographie montage export jpeg qualité ia amélioration">
+  <div class="sec-num">05</div>
+  <div class="si">
+    <div class="stag rv">Étape 05 · Le visuel</div>
+    <h2 class="stitle rv rv1">Concevoir la <em>bannière</em><br>graphique</h2>
+    <p class="sdesc rv rv2">La bannière, c'est l'élément visuel identitaire de chaque exposition. Elle demande un peu de sens artistique, mais rien d'insurmontable. PowerPoint est ton meilleur ami pour ça.</p>
+
+    <div class="tip rv rv2"><span class="tip-ic"><i class="fa-solid fa-lightbulb"></i></span><div class="tip-tx"><strong>Comment je faisais ma bannière :</strong> je rassemblais des images trouvées dans les JPEG exportés ou en ligne (haute qualité), je les disposais dans <strong>PowerPoint</strong> sur une slide, je groupais tout et j'exportais en JPEG. Résultat bien meilleur qu'une capture d'écran. Ensuite j'uploadais cette image dans M3C comme un <strong>bloc Fichier</strong>.</div></div>
+
+    <div class="g2 rv rv2">
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-image"></i></div><div class="gc-ti">Trouver les images</div><div class="gc-de">Soit dans les PDFs sources (extraits et cherchés en ligne en meilleure qualité), soit directement sur internet. Vérifie les droits.</div></div>
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-wand-magic-sparkles"></i></div><div class="gc-ti">Améliorer la qualité</div><div class="gc-de">Si une image manque de résolution, utilise un outil IA d'upscaling avant le montage afin d'optimiser la qualité visuelle.</div></div>
+    </div>
+
+    <div class="warn rv rv3"><span class="tip-ic"><i class="fa-solid fa-triangle-exclamation"></i></span><div class="warn-tx"><strong>Export PowerPoint :</strong> Grouper tous les éléments sur la bannière <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> Clique droit <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> Enregistrer sous JPEG. La qualité est bien meilleure que le format PNG avec fond transparent (à mon avis).</div></div>
+
+    <div class="slist rv rv3">
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Trouver les images représentatives de l'exposition</div><div class="si-sb">PDF sources ou recherche en ligne (meilleure résolution)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Améliorer la qualité si nécessaire (outil IA d'upscaling)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Composer la bannière dans PowerPoint</div><div class="si-sb">Dispose et arrange les images sur une slide</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Grouper les éléments et exporter en JPEG</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ ÉTAPE 6 ═══════════════ -->
+<section class="sec dk" id="s6" data-kw="vscode local développement intégration html css javascript bannière textes mise en forme test validation">
+  <div class="sec-num">06</div>
+  <div class="si">
+    <div class="stag rv">Étape 06 · Le développement</div>
+    <h2 class="stitle rv rv1">Développement et<br><em>intégration locale</em></h2>
+    <p class="sdesc rv rv2">Une fois la bannière prête et les textes préparés, tu construis la page complète en local sous VS Code. C'est ici que le wireframe de l'étape 03 prend vie avec les vraies données.</p>
+
+    <div class="g2 rv rv2">
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-code"></i></div><div class="gc-ti">VS Code + Emmet</div><div class="gc-de">Utilise les raccourcis Emmet pour coder vite. Ex: <code>div.container>ul>li*5</code> génère la structure en un clic. Ça fait gagner beaucoup de temps sur du HTML répétitif.</div></div>
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-flask"></i></div><div class="gc-ti">Tester localement</div><div class="gc-de">Ouvre ton HTML directement dans le navigateur. Vérifie chaque interaction JavaScript, chaque lien, chaque section avant de passer à la suite.</div></div>
+    </div>
+
+    <div class="tip rv rv3"><span class="tip-ic"><i class="fa-solid fa-lightbulb"></i></span><div class="tip-tx"><strong>Dans l'ordre :</strong> intègre d'abord la bannière, puis les textes section par section, puis les interactions JavaScript (sommaire animé, etc.). Teste après chaque ajout, c'est plus facile de déboguer petit à petit.</div></div>
+
+    <div class="sub-stag rv">Sommaire <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> Panneaux avec animation</div>
+    <div class="tip rv rv1"><span class="tip-ic"><i class="fa-solid fa-lightbulb"></i></span><div class="tip-tx">Si tu ajoutes des résumés de panneaux, chaque entrée du sommaire doit pointer vers le bon résumé via une ancre <code>#panneau-01</code>. Et ajoute cet effet : <strong>quand on clique dans le sommaire, le fond du panneau cible change de couleur pendant 2 secondes</strong>. Ça guide l'œil vers la bonne section.</div></div>
+
+    <div class="cb rv rv2">
+      <div class="cb-h"><div class="cb-dots"><div class="cb-dot"></div><div class="cb-dot"></div><div class="cb-dot"></div></div><span class="cb-fn">animation-sommaire.js</span><button class="cb-cp" onclick="cpCode(this)">Copier</button></div>
+      <div class="cb-b"><pre><span class="cm">/* Ajouter id="panneau-01" sur chaque div de résumé
+   Ajouter class="sommaire-link" sur chaque lien du sommaire */</span>
+
+    document.querySelectorAll(<span class="st">'.sommaire-link'</span>).forEach(link => {
+      link.addEventListener(<span class="st">'click'</span>, <span class="kw">function</span>(e) {
+        e.preventDefault();
+        <span class="kw">const</span> target = document.querySelector(<span class="kw">this</span>.getAttribute(<span class="st">'href'</span>));
+        <span class="kw">if</span> (!target) <span class="kw">return</span>;
+        target.scrollIntoView({ behavior: <span class="st">'smooth'</span>, block: <span class="st">'start'</span> });
+        target.style.transition = <span class="st">'background-color 0.4s ease'</span>;
+        target.style.backgroundColor = <span class="st">'#e8f4ee'</span>;
+        setTimeout(() => { target.style.backgroundColor = <span class="st">''</span>; }, <span class="nm">2000</span>);
+      });
+    });</pre></div>
+    </div>
+
+    <!-- TAILLE DES POLICES SUR M3C VS LOCAL -->
+    <div class="warn rv rv2">
+      <span class="tip-ic"><i class="fa-solid fa-triangle-exclamation"></i></span>
+      <div class="warn-tx">
+        <strong>Taille des polices : le rendu local ≠ le rendu sur M3C.</strong> 
+        Omeka S applique un <code>font-size: 62.5%</code> sur la balise <code>&lt;html&gt;</code>, 
+        ce qui ramène la base à <strong>10px</strong> au lieu de 16px. Résultat : un 
+        <code>1.6rem</code> que tu vois très grand chez toi correspond en réalité à 
+        <code>16px</code> sur le site. Ne réduis pas tes polices en te basant sur le rendu 
+        local, fais-toi confiance et vérifie directement sur M3C après intégration.
+      </div>
+    </div>
+
+    <div class="slist rv rv3">
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Intégrer la bannière dans la structure HTML</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Ajouter les textes section par section</div><div class="si-sb">À partir du fichier de référence préparé à l'étape 04</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Mettre en forme CSS et développer les interactions JavaScript</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Ajouter l'animation sommaire vers résumés de panneaux </div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Tester et valider la page localement dans le navigateur</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ ÉTAPE 7 ═══════════════ -->
+<section class="sec" id="s7" data-kw="partitionnement code blocs style div cms découpage maintenance séparation">
+  <div class="sec-num">07</div>
+  <div class="si">
+    <div class="stag rv">Étape 07 · La découpe</div>
+    <h2 class="stitle rv rv1">Partitionner le code<br>pour le <em>CMS</em></h2>
+    <p class="sdesc rv rv2">Le code développé en local est un seul fichier HTML. Dans Omeka, tu ne peux pas coller tout ça dans un seul bloc, ça devient ingérable. Il faut le découper en blocs distincts.</p>
+
+    <div class="g2 rv rv2">
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-scissors"></i></div><div class="gc-ti">Structure d'un bloc</div><div class="gc-de">Chaque bloc = une balise <code>&lt;style&gt;</code> avec le CSS concerné, suivie d'une <code>&lt;div&gt;</code> avec le HTML de la section. Un bloc par grande section de la page.</div></div>
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-screwdriver-wrench"></i></div><div class="gc-ti">Pourquoi ?</div><div class="gc-de">Ça évite un seul composant mastodonte. Si tu dois corriger une section, tu touches uniquement le bloc concerné. La maintenance est bien plus facile.</div></div>
+    </div>
+
+    <div class="cb rv rv3">
+      <div class="cb-h"><div class="cb-dots"><div class="cb-dot"></div><div class="cb-dot"></div><div class="cb-dot"></div></div><span class="cb-fn">structure-bloc-cms.html</span><button class="cb-cp" onclick="cpCode(this)">Copier</button></div>
+      <div class="cb-b"><pre><span class="cm">&lt;!-- Exemple de structure d'un bloc CMS --&gt;</span>
+
+<span class="kw">&lt;style&gt;</span>
+  <span class="st">.ma-section</span> {
+    <span class="st">padding</span>: <span class="nm">2rem</span>;
+    <span class="st">background</span>: <span class="nm">#f5f3ee</span>;
+  }
+<span class="kw">&lt;/style&gt;</span>
+
+<span class="kw">&lt;div</span> <span class="st">class</span>=<span class="st">"ma-section"</span><span class="kw">&gt;</span>
+  <span class="cm">&lt;!-- Contenu HTML de cette section --&gt;</span>
+<span class="kw">&lt;/div&gt;</span></pre></div>
+    </div>
+
+    <div class="tip rv rv4"><span class="tip-ic"><i class="fa-solid fa-lightbulb"></i></span><div class="tip-tx"><strong>Mon découpage habituel :</strong> 1 bloc pour la bannière · 1 bloc intro · 1 bloc par section de contenu · 1 bloc pannelum · 1 bloc sommaire · 1 bloc équipe. Adapte selon la complexité de ta page.</div></div>
+
+    <div class="slist rv rv4">
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Identifier les grandes sections de la page</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Découper le code en blocs &lt;style&gt; + &lt;div&gt;</div><div class="si-sb">Un bloc par section · CSS + HTML groupés ensemble</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Numéroter et nommer les blocs pour s'y retrouver</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ ÉTAPE 8 ═══════════════ -->
+<section class="sec dk" id="s8" data-kw="omeka cms intégration blocs html fichier pannelum json hotspot sommaire équipe source lightbox vignette métadonnées">
+  <div class="sec-num">08</div>
+  <div class="si">
+    <div class="stag rv">Étape 08 · L'intégration</div>
+    <h2 class="stitle rv rv1">Intégrer dans le <em>CMS Omeka</em></h2>
+    <p class="sdesc rv rv2">Rassure-toi que la page est créée dans Omeka avec son nom, son URL et ses métadonnées. Les blocs découpés à l'étape précédente sont insérés dans l'ordre.</p>
+
+    <div class="tip rv rv2"><span class="tip-ic"></span><div class="tip-tx"><strong>Uploader les images dans Fichiers :</strong> dans l'admin Omeka, va dans la section <strong>Fichiers</strong>. Upload chaque image (panneaux JPEG, images 3D...). Ensuite, clique sur chaque fichier uploadé <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> <strong>copier le lien direct vers le fichier</strong>. C'est ce lien que tu utiliseras dans le JSON du pannelum et dans ton HTML.<br><br><strong><i class="fa-solid fa-triangle-exclamation" style="color: var(--te);"></i> Ne supprime que ce que tu as ajouté toi-même.</strong> Supprimer un fichier que tu n'as pas créé peut casser une autre exposition.</div></div>
+
+    <div class="scbox rv rv2">
+      <div class="sc-lbl">Admin Omeka <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> Pages <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> ta page <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> colonne droite "Ajouter un nouveau bloc"</div>
+      <div class="sc-de">
+        Pour ajouter du contenu, clique sur les blocs dans la colonne de droite. Insère-les dans cet ordre :<br><br>
+        1. <strong>Bloc Fichier</strong> <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> pour la bannière<br><br>
+        2. <strong>Bloc HTML</strong> <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> introduction. Dans l'éditeur, clique sur le bouton <strong>Source</strong> (icône <code>&lt;&gt;</code> en haut à gauche) pour basculer en mode code brut. Colle ton HTML ici.<br><br>
+        3. <strong>Blocs HTML</strong> <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> sections de contenu (un bloc par section)<br><br>
+        4. <strong>Bloc Pannellum</strong> <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> bloc prédéfini dans le CMS, auquel tu ajoutes ton JSON configuré<br><br>
+        5. <strong>Bloc Sommaire</strong> avec l'animation JavaScript<br><br>
+        6. <strong>Bloc "Découvrez d'autres expositions"</strong> <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> bloc prédéfini, ajoute juste les textes et liens<br><br>
+        7. <strong>Bloc Équipe scientifique</strong> <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> noms, fonctions, institutions. N'oublie pas d'y inclure ton nom en tant que stagiaire ayant réalisé l'intégration.<br><br>
+        Pour rendre les images cliquables : icône chaîne <i class="fa-solid fa-link"></i> dans la barre d'outils <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> colle l'URL du fichier pleine taille. <strong>Pas besoin de coder un lightbox</strong>, Omeka gère ça nativement.
+      </div>
+    </div>
+
+    <div class="sub-stag rv">Configuration du Pannellum</div>
+
+    <div class="tip rv rv1"><span class="tip-ic"><i class="fa-solid fa-magnifying-glass"></i></span><div class="tip-tx"><strong>Trouver un pannelum compatible :</strong> va voir les expositions déjà publiées sur M3C et trouve-en une qui a le <strong>même nombre de panneaux</strong> que la tienne, c'est important car chaque scène panoramique a un nombre fixe d'emplacements. Clique sur <strong>Modifier</strong> la page concernée dans Omeka, trouve le bloc Pannellum et <strong>copie son JSON entier</strong> : c'est ta base de départ. Tu remplaceras uniquement les titres, URLs et textes.</div></div>
+
+    <div class="scbox rv rv2">
+      <div class="sc-lbl">Récupérer l'image panoramique de base</div>
+      <div class="sc-de">
+        Dans le JSON récupéré, repère le champ <code>"panorama"</code>, il contient l'URL de l'image 3D principale (le fond sur lequel tes panneaux vont être posés). <strong>Ouvre ce lien dans un nouvel onglet</strong> et télécharge l'image. C'est une image équirectangulaire aplatie au format 360°, elle ressemble à une grande photo déformée.<br><br>
+        <strong>Garde-la bien de côté</strong>, tu en auras besoin dans PowerPoint à l'étape suivante.
+      </div>
+    </div>
+
+    <div class="scbox rv rv3">
+      <div class="sc-lbl">Monter les panneaux sur l'image panoramique dans PowerPoint</div>
+      <div class="sc-de">
+        1. Ouvre PowerPoint et <strong>insère l'image panoramique</strong> <br><br>
+        2. Insère ensuite <strong>chacun de tes panneaux JPEG</strong> convertis à l'étape 02 et positionne-les manuellement sur les emplacements déjà visibles dans l'image panoramique. <strong>Attention : toutes tes petites images doivent avoir exactement la même taille</strong> — redimensionne-les en verrouillant les proportions avant de les placer.<br><br>
+        3. Si ton exposition a <strong>plusieurs scènes</strong>, recommence l'opération sur une nouvelle diapositive pour chaque scène.<br><br>
+        4. Une fois tous les panneaux bien positionnés, <strong>sélectionne tout</strong> <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> <strong>Grouper</strong>, puis clic droit à nouveau <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> <strong>Enregistrer en tant qu'image</strong>.<br><br>
+        5. <strong>Rogne ensuite l'image exportée</strong> pour supprimer les éventuels bords blancs qui débordent. Tu peux le faire directement dans la visionneuse d'images Windows (ouvre l'image <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> icône crayon <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> Rogner). Sois très précis·e : un pixel de trop et l'image ne s'alignera pas correctement dans Pannellum.
+      </div>
+    </div>
+
+    <div class="warn rv rv3">
+      <span class="tip-ic"><i class="fa-solid fa-triangle-exclamation"></i></span>
+      <div class="warn-tx"><strong>Le rognage demande de la précision.</strong> L'image panoramique finale doit avoir exactement les mêmes dimensions que l'originale téléchargée. Si tu rognes trop ou pas assez, les hotspots ne tomberont pas aux bons endroits dans l'environnement 3D. Zoom au maximum avant de rogner pour être pixel perfect.</div>
+    </div>
+
+    <div class="scbox rv rv4">
+      <div class="sc-lbl">Configurer les hotspots dans le JSON</div>
+      <div class="sc-de">
+        Pour chaque panneau, tu dois renseigner un hotspot dans le JSON. Voici comment procéder :<br><br>
+        1. <strong>URL de l'image</strong> : dans Omeka, va dans <strong>Fichiers</strong>, clique sur le panneau uploadé <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> copie son URL directe. C'est cette valeur qui va dans le champ <code>"URL"</code> du hotspot.<br><br>
+        2. <strong>Texte du hotspot</strong> : c'est le titre qui apparaît au survol de l'icône dans le pannelum. Mets le titre du panneau dans le champ <code>"text"</code>.<br><br>
+        3. <strong>Pitch et yaw</strong> : ces deux valeurs définissent où l'icône <i class="fa-solid fa-circle-info"></i> apparaît dans l'espace 3D. Pour les trouver, passe <code>"hotSpotDebug": true</code> dans ton JSON, ouvre le pannelum dans le navigateur, et clique exactement là où tu veux positionner l'icône <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> les coordonnées s'affichent dans la console ou à l'écran. Note-les, reporte-les dans le JSON, puis repasse à <code>false</code>.
+      </div>
+    </div>
+
+    <div class="cb rv rv2">
+      <div class="cb-h"><div class="cb-dots"><div class="cb-dot"></div><div class="cb-dot"></div><div class="cb-dot"></div></div><span class="cb-fn">Structure d'un pannelum</span><button class="cb-cp" onclick="cpCode(this)">Copier</button></div>
+      <div class="cb-b"><pre>
+        {
+          <span class="st">"default"</span>: {
+            <span class="st">"firstScene"</span>: <span class="st">"pano1"</span>,
+            <span class="st">"sceneFadeDuration"</span>: <span class="nm">1000</span>
+          },
+          <span class="st">"scenes"</span>: {
+            <span class="st">"pano1"</span>: {
+              <span class="st">"type"</span>: <span class="st">"equirectangular"</span>,
+              <span class="st">"panorama"</span>: <span class="st">"https://m3c.universita.corsica/data/.../PANO_1.jpg"</span>,
+              <span class="st">"autoLoad"</span>: <span class="kw">true</span>,
+              <span class="st">"title"</span>: <span class="st">"Titre de la scène"</span>,
+              <span class="st">"hotSpotDebug"</span>: <span class="kw">false</span>,  <span class="cm"># passer à true pour positionner</span>
+              <span class="st">"hotSpots"</span>: [
+                {
+                  <span class="st">"pitch"</span>: <span class="nm">-2.38</span>,  <span class="cm"># à ajuster manuellement</span>
+                  <span class="st">"yaw"</span>: <span class="nm">30.55</span>,    <span class="cm"># à ajuster manuellement</span>
+                  <span class="st">"type"</span>: <span class="st">"info"</span>,
+                  <span class="st">"text"</span>: <span class="st">"Titre du panneau"</span>,
+                  <span class="st">"URL"</span>: <span class="st">"https://m3c.universita.corsica/data/.../panneau_1.jpg"</span>
+                }
+              ]
+            }
+          }
+        }
+        
+    </pre>
+    </div>
+    </div>
+
+    <div class="warn rv rv3"><span class="tip-ic"><i class="fa-solid fa-triangle-exclamation"></i></span><div class="warn-tx"><strong>Les pitch et yaw</strong> doivent être ajustés manuellement - c'est visuel. Passe <code>hotSpotDebug</code> à <code>true</code>, ouvre dans le navigateur, clique où tu veux l'icône <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> les coordonnées s'affichent. Note-les, puis repasse à <code>false</code>.</div></div>
+
+    <div class="slist rv rv4">
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Créer la page dans Omeka (nom, URL, métadonnées)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Uploader toutes les images dans Fichiers sur Omeka</div><div class="si-sb">Panneaux JPEG + images 3D panoramiques</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Copier le lien direct de chaque fichier uploadé</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Trouver un pannelum compatible sur M3C et copier son JSON</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Télécharger l'image panoramique depuis le champ "panorama" du JSON</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Monter les panneaux sur l'image panoramique dans PowerPoint</div><div class="si-sb">Même taille pour tous · Grouper · Enregistrer en tant qu'image</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Rogner l'image exportée pour supprimer les bords blancs</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Configurer les hotspots (URL, text, pitch/yaw via hotSpotDebug)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Insérer les blocs HTML dans l'ordre</div><div class="si-sb">Bannière · Intro · Sections · Pannellum · Sommaire · Équipe</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Rendre les images cliquables via l'icône chaîne <i class="fa-solid fa-link"></i></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ÉTAPE 9 ═══════════════ -->
+<section class="sec" id="s9" data-kw="contrôle qualité vérification relecture cohérence interactions rendu visuel test">
+  <div class="sec-num">09</div>
+  <div class="si">
+    <div class="stag rv">Étape 09 · La vérification</div>
+    <h2 class="stitle rv rv1">Contrôle <em>qualité</em><br>de la page française</h2>
+    <p class="sdesc rv rv2">Avant de passer aux traductions, inspecte soigneusement la page finalisée. C'est beaucoup plus efficace de corriger maintenant que de retrouver des erreurs sur 5 versions linguistiques.</p>
+
+    <div class="g2 rv rv2">
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-eye"></i></div><div class="gc-ti">Contenu</div><div class="gc-de">Tous les textes sont corrects et complets · Les résumés correspondent aux bons panneaux · L'équipe scientifique est complète et bien orthographiée</div></div>
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-sliders"></i></div><div class="gc-ti">Technique & visuel</div><div class="gc-de">Les interactions JavaScript fonctionnent · Le pannelum charge bien · Les images sont cliquables · Le rendu est cohérent sur différentes tailles d'écran</div></div>
+    </div>
+
+    <div class="tip rv rv3"><span class="tip-ic"><i class="fa-solid fa-lightbulb"></i></span><div class="tip-tx"><strong>Mon rituel de vérification :</strong> je parcourais la page de haut en bas en cliquant sur chaque élément interactif. Puis je testais sur mobile (DevTools <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> mode responsive). Les problèmes d'alignement apparaissent souvent là.</div></div>
+
+    <div class="slist rv rv3">
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Relire tous les textes (fautes, cohérence)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Tester chaque lien et interaction (sommaire, images, pannelum)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Vérifier le rendu visuel global (mobile + desktop)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Corriger les anomalies avant de passer aux traductions</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ ÉTAPE 10 ═══════════════ -->
+<section class="sec dk" id="s10" data-kw="référencement exposition liste navigation catalogue expositions virtuelles m3c">
+  <div class="sec-num">10</div>
+  <div class="si">
+    <div class="stag rv">Étape 10 · La visibilité</div>
+    <h2 class="stitle rv rv1">Référencer<br>l'<em>exposition</em></h2>
+    <p class="sdesc rv rv2">La page est en ligne, mais personne ne peut la trouver si elle n'est pas référencée. Il faut l'ajouter à la page listant toutes les expositions virtuelles de la M3C.</p>
+
+    <div class="scbox rv rv2">
+      <div class="sc-lbl">Navigation M3C <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> Expositions virtuelles <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> Modifier</div>
+      <div class="sc-de">
+        Dans l'admin Omeka qui s'ouvre, va dans la section à droite<strong>(Ajouter une page)</strong>. Ajoute un lien vers ta nouvelle page.<br><br>
+        N'oublie pas de choisir une <strong>vignette</strong>, c'est l'image qui s'affiche dans la liste des expositions. Prends une image représentative du thème.
+      </div>
+    </div>
+
+    <div class="warn rv rv3"><span class="tip-ic"><i class="fa-solid fa-triangle-exclamation"></i></span><div class="warn-tx"><strong>La vignette :</strong> pour ajouter une vignette, ajoute un bloc métadonnées à ta page, ensuite dans vignette, ajoute ton image.</div></div>
+
+    <div class="slist rv rv3">
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Aller dans la Navigation du site FR</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Ajouter la page à la rubrique Expositions virtuelles</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Configurer la vignette dans l'onglet dédié</div><div class="si-sb">Image représentative du thème de l'exposition</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ ÉTAPE 11 ═══════════════ -->
+<section class="sec" id="s11" data-kw="traduction pages création cms langue sites liens croisés corse italien anglais espagnol url titre">
+  <div class="sec-num">11</div>
+  <div class="si">
+    <div class="stag rv">Étape 11 · Les langues</div>
+    <h2 class="stitle rv rv1">Créer les <em>pages</em><br>de traduction</h2>
+    <p class="sdesc rv rv2">Pour chaque langue, un site dédié existe dans le CMS. Tu dois t'y rendre, créer une nouvelle page, configurer son titre et son URL, puis établir les liens entre toutes les versions linguistiques.</p>
+
+    <div class="tip rv rv2"><div class="tip-tx">
+      <strong>Les 5 sites M3C :</strong><br><br>
+      <a class="lc" href="https://m3c.universita.corsica/s/fr" target="_blank">🇫🇷 Français</a>
+      <a class="lc" href="https://m3c.universita.corsica/s/co" target="_blank">🇫🇷 Corse</a>
+      <a class="lc" href="https://m3c.universita.corsica/s/it" target="_blank">🇮🇹 Italiano</a>
+      <a class="lc" href="https://m3c.universita.corsica/s/en" target="_blank">🇬🇧 English</a>
+      <a class="lc" href="https://m3c.universita.corsica/s/es" target="_blank">🇪🇸 Español</a>
+    </div></div>
+
+    <div class="scbox rv rv2">
+      <div class="sc-lbl">Admin Omeka <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> Clique sur FR <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> Liste des langues (CO - FR - IT - EN - ES) </div>
+      <div class="sc-de">
+        Pour chaque langue : connecte-toi au site correspondanten cliquant sur le lien dans la liste <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> <strong>Pages</strong> <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> crée une nouvelle page <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> donne-lui un titre et un identifiant URL.<br><br>
+        Ensuite, dans le champ <strong>Traductions</strong>, lie les versions dans les autres langues. C'est ce qui permet aux visiteurs de switcher de langue. N'oublies de le faire pour toutes les pages que tu crées ainsi que le français.<br><br>
+      </div>
+    </div>
+
+    <div class="warn rv rv3"><span class="tip-ic"><i class="fa-solid fa-triangle-exclamation"></i></span><div class="warn-tx"><strong>Les liens croisés :</strong> le champ "Traductions" dans Omeka permet aux visiteurs de switcher de langue. Ne pas oublier de le remplir sur chacun des 5 sites, sinon le sélecteur de langue ne fonctionnera pas.</div></div>
+
+    <div class="slist rv rv3">
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Créer une page vide sur le site CO (corse)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Créer une page vide sur le site IT (italiano)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Créer une page vide sur le site EN (english)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Créer une page vide sur le site ES (español)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Lier toutes les versions via le champ "Traductions" (×5)</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ ÉTAPE 12 ═══════════════ -->
+<section class="sec dk" id="s12" data-kw="publication mise en ligne traduction html coller langues navigation vignette omeka multilingue">
+  <div class="sec-num">12</div>
+  <div class="si">
+    <div class="stag rv">Étape 12 · La publication</div>
+    <h2 class="stitle rv rv1">Traduction et <em>mise en ligne</em><br>des versions multilingues</h2>
+    <p class="sdesc rv rv2">Tu copies le contenu de la page française dans chaque page de traduction, et tu remplaces les textes en suivant le fichier de référence préparé à l'étape 04. Puis chaque page est ajoutée à la navigation (liste des expositions virtuelles) de son site.</p>
+
+    <div class="g2 rv rv2">
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-copy"></i></div><div class="gc-ti">Méthode</div><div class="gc-de">Copie les blocs depuis la page FR, colle-les dans la page de la langue cible, puis remplace les textes un à un en suivant ton fichier Word de référence.</div></div>
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-file-word"></i></div><div class="gc-ti">Le fichier de référence</div><div class="gc-de">C'est le fichier Word préparé à l'étape 04. Il contient tous les textes dans toutes les langues, tu n'as plus qu'à copier-coller.</div></div>
+    </div>
+
+    <div class="warn rv rv3"><span class="tip-ic"><i class="fa-solid fa-triangle-exclamation"></i></span><div class="warn-tx"><strong>Le corse :</strong> relis toujours la version corse avec quelqu'un qui maîtrise la langue. C'est la plus délicate, compare aussi avec les autres expositions déjà publiées pour vérifier la cohérence du registre.</div></div>
+
+    <div class="slist rv rv3">
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Copier les blocs FR <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> coller dans la page CO <i class="fa-solid fa-arrow-right" style="font-size: 0.7em;"></i> remplacer les textes</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Idem pour IT</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Idem pour EN</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Idem pour ES</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Faire relire la version corse</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Ajouter chaque page traduite à la Navigation de son site (×4)</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Configurer la vignette sur chaque site de langue (×4)</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ ÉTAPE 13 ═══════════════ -->
+<section class="sec" id="s13" data-kw="validation tuteur retour corrections ajustements mission suivante qualité finale">
+  <div class="sec-num">13</div>
+  <div class="si">
+    <div class="stag rv">Étape 13 · La finalisation</div>
+    <h2 class="stitle rv rv1">Validation par<br>le <em>tuteur</em></h2>
+    <p class="sdesc rv rv2">Une fois toutes les pages mises en ligne dans les 5 langues, tu présentes le travail au tuteur. C'est une étape constructive, des retours seront probablement formulés, et c'est normal.</p>
+
+    <div class="g2 rv rv2">
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-comments"></i></div><div class="gc-ti">L'échange</div><div class="gc-de">Le tuteur peut suggérer des ajustements visuels, des corrections de contenu ou des optimisations techniques. Applique-les avant la validation définitive.</div></div>
+      <div class="gc"><div class="gc-ic"><i class="fa-solid fa-flag-checkered"></i></div><div class="gc-ti">La mission suivante</div><div class="gc-de">C'est uniquement après validation que la prochaine exposition t'est attribuée. Ce cycle garantit un niveau de qualité constant sur toute la plateforme.</div></div>
+    </div>
+
+    <div class="tip rv rv3"><span class="tip-ic"><i class="fa-solid fa-lightbulb"></i></span><div class="tip-tx"><strong>Mon expérience :</strong> les retours du tuteur étaient toujours constructifs. Prends-les comme une opportunité d'améliorer - pas comme une critique. Et note les corrections dans ton guide personnel pour ne pas répéter les mêmes erreurs sur les expositions suivantes.</div></div>
+
+    <div class="warn rv rv3"><span class="tip-ic"><i class="fa-solid fa-triangle-exclamation"></i></span><div class="warn-tx"><strong>Important :</strong> ne commence pas la prochaine exposition avant d'avoir la validation explicite du tuteur. Ça garantit que chaque exposition est à niveau avant de passer à la suivante.</div></div>
+
+    <div class="slist rv rv4">
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Présenter les 5 pages finalisées au tuteur</div><div class="si-sb">FR · CO · IT · EN · ES - toutes en ligne</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Appliquer les corrections suggérées</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Obtenir la validation définitive</div></div></div>
+      <div class="si-item" onclick="tick(this)"><div class="si-ck"><div class="si-ci"></div></div><div class="si-tx"><div class="si-lb">Recevoir la mission suivante</div></div></div>
+    </div>
+    
+  </div>
+
+</section>
+
+
+<!-- ═══════════════ RAPPORT & PPT ═══════════════ -->
+<section class="sec" id="rapport-ppt" data-kw="rapport stage ppt présentation soutenance github ressources zeinab">
+  <div class="sec-num">📄</div>
+  <div class="si">
+    <div class="stag rv">Ressources · Pour aller plus loin</div>
+    <h2 class="stitle rv rv1">Rapport de stage<br>&amp; <em>Présentation PPT</em></h2>
+    <p class="sdesc rv rv2">Mon rapport de stage complet et ma présentation de soutenance sont disponibles sur GitHub. Ils détaillent l'ensemble des choix techniques, les difficultés rencontrées et les solutions adoptées, une lecture utile si tu veux comprendre le contexte global du projet M3C avant de te lancer, ou si tu prépares toi-même ton rapport.</p>
+ 
+    <div class="g2 rv rv3">
+      <div class="gc">
+        <div class="gc-ic"><i class="fa-solid fa-file-lines"></i></div>
+        <div class="gc-ti">Rapport de stage L3</div>
+        <div class="gc-de">Le rapport complet rédigé à l'issue du stage : contexte, problématique, méthodologie en 13 étapes, réalisations, difficultés, bilan. Un bon point de départ pour structurer le tien.</div>
+      </div>
+      <div class="gc">
+        <div class="gc-ic"><i class="fa-solid fa-file-powerpoint"></i></div>
+        <div class="gc-ti">Présentation de soutenance</div>
+        <div class="gc-de">Le diaporama utilisé pour la soutenance orale. Utile pour voir comment synthétiser visuellement le travail réalisé et structurer ta propre présentation.</div>
+      </div>
+    </div>
+ 
+    <div class="tip rv rv4">
+      <span class="tip-ic"><i class="fa-brands fa-github"></i></span>
+      <div class="tip-tx">
+        <strong>Disponibles sur GitHub :</strong><br><br>
+        <a class="lc" href="https://github.com/ZeinabAly/RapportDeStageL3_PresentationPPT" target="_blank">
+          <i class="fa-brands fa-github"></i> Rapport de stage L3 &amp; Présentation PPT
+        </a>
+        <br><br>
+        <a class="lc" href="https://github.com/ZeinabAly/m3c-expositions-html" target="_blank">
+          <i class="fa-brands fa-github"></i> Structure HTML des expositions M3C
+        </a>
+        <br><br>
+        <a class="lc" href="https://github.com/ZeinabAly/m3c-pdf-converter" target="_blank">
+          <i class="fa-brands fa-github"></i> Script de conversion python (PDF → JPEG)
+        </a>
+      </div>
+    </div>
+ 
+  </div>
+</section>
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
