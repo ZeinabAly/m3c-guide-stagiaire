@@ -2,6 +2,8 @@
 
 Guide interactif conçu pour les futurs stagiaires du programme **Médiathèque Culturelle de la Corse et des Corses (M3C)** - Università di Corsica.
 
+**Lien vers le site : https://m3c-guide-stagiaire.netlify.app/**
+
 ## À quoi ça sert ?
 
 Ce guide explique de A à Z comment créer et intégrer une exposition virtuelle multilingue sur la plateforme M3C, en **13 étapes détaillées** avec astuces, avertissements et checklists interactives.
